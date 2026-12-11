@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1118" />
+    <meta name="description" content="Katalog data pin ECU DEX Engineering." />
+    <title>Data Pin ECU - DEX AUTOSPORT</title>
+    <link rel="icon" type="image/svg" href="src\assets\LOGO DEX.svg">
+  </head>
+
+  <body class="min-h-screen bg-[#0b1118] text-[#e8edf3]">
+    <!-- Konten utama -->
+    <main id="catalog" class="main-content min-h-screen">
+      <header class="topbar flex h-[68px] items-center justify-between border-b border-[#1b2630] px-[54px]">
+        <img src="/src/assets/dex-logo-nav.png" alt="DEX Engineering" class="h-8 w-auto object-contain" />
+        <a href="mailto:info@dex.co.id" class="contact-link flex items-center gap-2 text-xs">
+          Butuh bantuan?
+          <span class="flex items-center gap-1">Hubungi kami
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </span>
+        </a>
+      </header>
+
+      <section class="page-wrap mx-auto max-w-[1320px] px-[54px] py-11">
+        <div class="eyebrow flex items-center gap-2 font-mono text-[10px] tracking-[1.7px]">
+          <span class="eyebrow-line"></span> ECU KNOWLEDGE BASE
+        </div>
+
+        <div class="heading-row mt-3 flex items-end justify-between">
+          <div>
+            <h1 class="m-0 font-sans text-[34px] font-bold tracking-tight">Data Pin ECU</h1>
+            <p class="subtitle mt-2 text-[13px]">Temukan diagram pinout dan referensi ECU berdasarkan kendaraan.</p>
+          </div>
+        </div>
+
+        <!-- Ringkasan katalog -->
+        <div class="stats-row my-7 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div class="stat-card flex min-h-20 items-center gap-3 rounded-lg border p-4">
+            <span class="stat-icon orange grid place-items-center rounded-lg">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            </span>
+            <div><small class="block text-[11px]">Dokumen tersedia</small><strong class="block text-[17px]">1.248 <em>dokumen</em></strong></div>
+          </div>
+          <div class="stat-card flex min-h-20 items-center gap-3 rounded-lg border p-4">
+            <span class="stat-icon green grid place-items-center rounded-lg">⌁</span>
+            <div><small class="block text-[11px]">Manufactur terdaftar</small><strong class="block text-[17px]">18 <em>merek</em></strong></div>
+          </div>
+          <div class="stat-card flex min-h-20 items-center gap-3 rounded-lg border p-4">
+            <span class="stat-icon blue grid place-items-center rounded-lg">↗</span>
+            <div><small class="block text-[11px]">Update terakhir</small><strong class="block text-[17px]">Hari ini <em>09:42 WIB</em></strong></div>
+          </div>
+        </div>
+
+        <!-- Tabel data ECU -->
+        <section class="catalog-card overflow-hidden rounded-lg border" aria-label="Daftar data pin ECU">
+          <div class="card-top flex items-center justify-between px-5 py-4">
+            <div><h2 class="m-0 text-[15px] font-bold">Katalog kendaraan</h2><p class="mt-1 text-[11px]">Pilih dokumen untuk melihat diagram pin ECU.</p></div>
+            <span id="record-count" class="record-count rounded px-2 py-1 font-mono text-[10px]">8 DATA</span>
+          </div>
+
+          <div class="toolbar flex gap-2 px-5 pb-4">
+            <label class="searchbox flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-md px-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="search" type="search" placeholder="Cari mobil, mesin, atau ECU..." autocomplete="off" class="w-full bg-transparent text-[11px] outline-none" />
+              <kbd class="whitespace-nowrap rounded px-1 py-0.5 font-mono text-[9px]">Ctrl K</kbd>
+            </label>
+            <label class="select-wrap relative flex h-[38px] w-[157px] items-center rounded-md pr-2">
+              <select id="make-filter" aria-label="Filter manufactur" class="h-full w-full appearance-none bg-transparent px-2 text-[11px] outline-none">
+                <option value="">Semua manufactur</option><option>Toyota</option><option>Honda</option><option>Mitsubishi</option><option>Suzuki</option><option>Daihatsu</option><option>Nissan</option>
+              </select>
+              <svg class="pointer-events-none absolute right-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <label class="select-wrap year-select relative flex h-[38px] w-[120px] items-center rounded-md pr-2">
+              <select id="year-filter" aria-label="Filter tahun" class="h-full w-full appearance-none bg-transparent px-2 text-[11px] outline-none">
+                <option value="">Semua tahun</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option>
+              </select>
+              <svg class="pointer-events-none absolute right-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+          </div>
+
+          <div class="table-scroll overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead><tr><th>TAHUN</th><th>MANUFACTUR</th><th>JENIS MOBIL</th><th>NOMOR MESIN</th><th>ECU</th><th>DOKUMEN</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div id="empty" class="empty-state px-5 py-10 text-center" hidden>Tidak ada data yang cocok. Coba kata kunci atau filter lain.</div>
+          </div>
+
+          <div class="table-footer flex min-h-14 items-center justify-between px-5 text-[10px]">
+            <span>Menampilkan <b id="showing">8</b> dari <b>1.248</b> dokumen</span>
+            <nav class="pagination flex items-center gap-1" aria-label="Navigasi halaman">
+              <button class="page-btn grid place-items-center rounded" disabled aria-label="Halaman sebelumnya">‹</button>
+              <button class="page-number current grid place-items-center rounded" aria-current="page">1</button>
+              <button class="page-number grid place-items-center rounded">2</button>
+              <button class="page-number grid place-items-center rounded">3</button>
+              <span aria-hidden="true">…</span>
+              <button class="page-number grid place-items-center rounded">24</button>
+              <button class="page-btn grid place-items-center rounded" aria-label="Halaman berikutnya">›</button>
+            </nav>
+          </div>
+        </section>
+
+        <div class="note mt-4 flex items-center gap-2 text-[10px]">
+          <span class="note-mark grid place-items-center rounded-full" aria-hidden="true">i</span>
+          <span><b>Data untuk referensi teknisi.</b> Pastikan tahun produksi dan tipe ECU sesuai sebelum melakukan pemeriksaan kendaraan.</span>
+        </div>
+        <footer class="mt-11 border-t pt-4 text-[10px]">© 2026 DEX Engineering <span>•</span> Built for automotive professionals</footer>
+      </section>
+    </main>
+
+    <!-- Dialog pratinjau PDF -->
+    <div id="modal" class="modal-backdrop fixed inset-0 z-50 grid place-items-center p-5" hidden>
+      <section class="modal relative w-full max-w-[460px] rounded-xl p-7" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="close-modal" class="modal-close absolute right-4 top-4" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+        <div class="pdf-icon mb-4 grid h-11 w-11 place-items-center rounded-lg">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        </div>
+        <div class="eyebrow">DOKUMEN PIN ECU</div>
+        <h2 id="modal-title" class="my-2 text-[21px] font-bold"></h2>
+        <p id="modal-detail" class="text-xs"></p>
+        <div class="preview-placeholder mt-5 flex h-[205px] flex-col items-center justify-center gap-2 rounded-lg">
+          <div class="pdf-sheet relative h-[142px] w-[114px] rounded-sm px-2.5 py-4">
+            <span class="sheet-label">DEX - TECHNICAL DATA</span>
+            <div class="sheet-line long"></div><div class="sheet-line"></div>
+            <div class="sheet-grid grid grid-cols-3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="sheet-line long"></div><div class="sheet-line short"></div>
+            <span class="sheet-stamp">PINOUT</span>
+          </div>
+          <span>Pratinjau diagram pin ECU</span>
+        </div>
+        <p class="modal-hint my-3 text-xs leading-relaxed">Sambungkan dokumen PDF kendaraan Anda untuk mengaktifkan pratinjau ini.</p>
+        <button id="modal-done" class="primary-button h-10 w-full rounded-md font-bold">Mengerti</button>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
