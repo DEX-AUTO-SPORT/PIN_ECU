@@ -17,6 +17,7 @@
     "@neon/env": "^2.1.21",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.3.5",
+    "pdfjs-dist": "^4.10.38",
     "tailwindcss": "^4.3.5"
   }
 }

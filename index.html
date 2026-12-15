@@ -6,20 +6,123 @@
     <meta name="theme-color" content="#0b1118" />
     <meta name="description" content="Katalog data pin ECU DEX Engineering." />
     <title>Data Pin ECU - DEX AUTOSPORT</title>
-    <link rel="icon" type="image/svg" href="src\assets\LOGO DEX.svg">
+    <link rel="icon" type="image/svg+xml" href="/LOGO DEX.svg" />
   </head>
 
   <body class="min-h-screen bg-[#0b1118] text-[#e8edf3]">
+    <!-- Gerbang Akses Pembeli & Login Admin -->
+    <section id="gate-view" class="login-screen" hidden>
+      <div class="login-card">
+        <div class="login-brand">
+          <img src="/src/assets/dex-logo-nav.png" alt="DEX Engineering" class="h-8 w-auto object-contain" />
+        </div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span> ECU KNOWLEDGE BASE
+        </div>
+
+        <div class="gate-tabs" role="tablist" aria-label="Pilih jenis akses">
+          <button type="button" id="tab-buyer" class="gate-tab active" role="tab" aria-selected="true">Akses Pembeli</button>
+          <button type="button" id="tab-admin" class="gate-tab" role="tab" aria-selected="false">Login Admin</button>
+        </div>
+
+        <!-- Panel Akses Pembeli (Token / Magic Link, tanpa login username/password) -->
+        <div id="buyer-panel">
+          <h1 class="login-title">Akses Katalog ECU</h1>
+          <p class="login-subtitle">Buka melalui link pembelian Anda atau tempel kode akses di bawah. Akses bersifat baca saja dan terkunci pada perangkat ini.</p>
+
+          <form id="buyer-form" class="login-form" novalidate>
+            <div class="field-group">
+              <label for="buyer-code" class="field-label">Kode Akses Pembeli</label>
+              <input
+                id="buyer-code"
+                name="code"
+                type="text"
+                autocomplete="off"
+                placeholder="Contoh: DEX-A1B2-C3D4E5"
+                class="field-input font-mono uppercase"
+                required
+              />
+            </div>
+
+            <div id="buyer-error" class="login-error" role="alert" hidden></div>
+            <button type="submit" id="buyer-submit" class="primary-button">Buka Katalog</button>
+          </form>
+
+          <div class="login-hint">
+            <strong>INFO AKSES PEMBELI</strong>
+            <span>Tidak perlu membuat akun. Link hanya bisa dipakai pada perangkat Anda dan dilengkapi watermark identitas pembeli.</span>
+          </div>
+        </div>
+
+        <!-- Panel Login Admin (1 Akun untuk upload DB & buat link pembeli) -->
+        <div id="admin-login-panel" hidden>
+          <h1 class="login-title">Login Admin</h1>
+          <p class="login-subtitle">Masuk sebagai Admin untuk mengunggah data ECU/PDF dan membuat link akses khusus pembeli.</p>
+
+          <form id="login-form" class="login-form" novalidate>
+            <div class="field-group">
+              <label for="login-username" class="field-label">Username Admin</label>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                placeholder="admin"
+                class="field-input"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="login-password" class="field-label">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Masukkan password admin"
+                  class="field-input"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  class="toggle-password-btn"
+                  aria-label="Tampilkan password"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div id="login-error" class="login-error" role="alert" hidden></div>
+            <button type="submit" id="login-submit" class="primary-button">Masuk sebagai Admin</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- Konten utama -->
-    <main id="catalog" class="main-content min-h-screen">
+    <main id="catalog" class="main-content min-h-screen" hidden>
       <header class="topbar flex h-[68px] items-center justify-between border-b border-[#1b2630] px-[54px]">
         <img src="/src/assets/dex-logo-nav.png" alt="DEX Engineering" class="h-8 w-auto object-contain" />
-        <a href="mailto:info@dex.co.id" class="contact-link flex items-center gap-2 text-xs">
-          Butuh bantuan?
-          <span class="flex items-center gap-1">Hubungi kami
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </span>
-        </a>
+        <div class="topbar-actions">
+          <a href="https://wa.me/6285869262524" target="_blank" rel="noopener noreferrer" class="contact-link flex items-center gap-2 text-xs">
+            Butuh bantuan?
+            <span class="flex items-center gap-1">Hubungi kami
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </a>
+          <div class="user-session">
+            <span id="user-badge" class="user-badge"></span>
+            <button type="button" id="logout-btn" class="logout-button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
       </header>
 
       <section class="page-wrap mx-auto max-w-[1320px] px-[54px] py-11">
@@ -32,7 +135,122 @@
             <h1 class="m-0 font-sans text-[34px] font-bold tracking-tight">Data Pin ECU</h1>
             <p class="subtitle mt-2 text-[13px]">Temukan diagram pinout dan referensi ECU berdasarkan kendaraan.</p>
           </div>
+          <div id="protection-chip" class="database-chip" hidden>
+            <span class="online-dot"></span> READ-ONLY PROTECTED
+          </div>
         </div>
+
+        <!-- Panel Admin (Hanya muncul untuk Admin) -->
+        <section id="admin-panel" class="admin-panel" hidden>
+          <div class="admin-grid">
+            <!-- Upload Data Kendaraan & PDF -->
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Upload Data & PDF ECU</h2>
+                  <p>Tambahkan kendaraan baru beserta dokumen PDF pinout ke database.</p>
+                </div>
+                <span class="admin-pill">UPLOAD DB</span>
+              </div>
+
+              <form id="vehicle-form" class="admin-form" novalidate>
+                <div class="admin-form-row">
+                  <div class="field-group">
+                    <label for="v-year" class="field-label">Tahun</label>
+                    <input id="v-year" type="number" min="1980" max="2035" placeholder="2024" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="v-make" class="field-label">Manufactur</label>
+                    <input id="v-make" type="text" list="make-suggestions" placeholder="Toyota" class="field-input" required />
+                    <datalist id="make-suggestions">
+                      <option value="Toyota"></option>
+                      <option value="Honda"></option>
+                      <option value="Mitsubishi"></option>
+                      <option value="Suzuki"></option>
+                      <option value="Daihatsu"></option>
+                      <option value="Nissan"></option>
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="admin-form-row">
+                  <div class="field-group">
+                    <label for="v-model" class="field-label">Jenis Mobil</label>
+                    <input id="v-model" type="text" placeholder="Raize 1.0 Turbo" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="v-engine" class="field-label">Nomor Mesin</label>
+                    <input id="v-engine" type="text" placeholder="1KR-VET" class="field-input" required />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="v-ecu" class="field-label">Tipe ECU</label>
+                  <input id="v-ecu" type="text" placeholder="Denso - 89661-BZP10" class="field-input" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="v-pdf" class="field-label">File Dokumen PDF (Maks 3 MB)</label>
+                  <input id="v-pdf" type="file" accept="application/pdf,.pdf" class="field-file" required />
+                </div>
+
+                <div id="vehicle-feedback" class="admin-feedback" hidden></div>
+                <button type="submit" id="vehicle-submit" class="primary-button">Simpan & Upload ke Database</button>
+              </form>
+            </div>
+
+            <!-- Kelola Link Unik Pembeli -->
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Link Khusus Pembeli</h2>
+                  <p>Buat link akses unik yang terkunci ke perangkat pembeli + watermark.</p>
+                </div>
+                <span class="admin-pill green">ANTI-SHARE</span>
+              </div>
+
+              <form id="token-form" class="admin-form" novalidate>
+                <div class="admin-form-row">
+                  <div class="field-group">
+                    <label for="t-name" class="field-label">Nama Pembeli</label>
+                    <input id="t-name" type="text" placeholder="Bengkel Jaya Motor" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="t-note" class="field-label">No. WA / Catatan</label>
+                    <input id="t-note" type="text" placeholder="0812xxxx (Paket Pro)" class="field-input" />
+                  </div>
+                </div>
+
+                <div class="admin-form-row">
+                  <div class="field-group">
+                    <label for="t-devices" class="field-label">Maks Perangkat</label>
+                    <input id="t-devices" type="number" min="1" max="5" value="1" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="t-days" class="field-label">Masa Berlaku (Hari, kosong = selamanya)</label>
+                    <input id="t-days" type="number" min="1" max="3650" placeholder="Selamanya" class="field-input" />
+                  </div>
+                </div>
+
+                <div id="token-feedback" class="admin-feedback" hidden></div>
+                <button type="submit" id="token-submit" class="primary-button">Buat Link Pembeli</button>
+              </form>
+
+              <div id="generated-link-box" class="generated-link-box" hidden>
+                <small>Link siap dikirim ke pembeli:</small>
+                <div class="generated-link-row">
+                  <input id="generated-link-input" type="text" readonly class="field-input font-mono text-[11px]" />
+                  <button type="button" id="copy-generated-link" class="mini-action-btn accent">Salin</button>
+                </div>
+              </div>
+
+              <div class="token-list-wrap">
+                <div class="token-list-title">Daftar Pembeli Terdaftar (<span id="token-count">0</span>)</div>
+                <div id="token-list" class="token-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- Ringkasan katalog -->
         <div class="stats-row my-7 grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -40,23 +258,23 @@
             <span class="stat-icon orange grid place-items-center rounded-lg">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
             </span>
-            <div><small class="block text-[11px]">Dokumen tersedia</small><strong class="block text-[17px]">1.248 <em>dokumen</em></strong></div>
+            <div><small class="block text-[11px]">Dokumen tersedia</small><strong class="block text-[17px]"><span id="stat-total-docs">0</span> <em>dokumen</em></strong></div>
           </div>
           <div class="stat-card flex min-h-20 items-center gap-3 rounded-lg border p-4">
             <span class="stat-icon green grid place-items-center rounded-lg">⌁</span>
-            <div><small class="block text-[11px]">Manufactur terdaftar</small><strong class="block text-[17px]">18 <em>merek</em></strong></div>
+            <div><small class="block text-[11px]">Manufactur terdaftar</small><strong class="block text-[17px]"><span id="stat-total-makes">0</span> <em>merek</em></strong></div>
           </div>
           <div class="stat-card flex min-h-20 items-center gap-3 rounded-lg border p-4">
             <span class="stat-icon blue grid place-items-center rounded-lg">↗</span>
-            <div><small class="block text-[11px]">Update terakhir</small><strong class="block text-[17px]">Hari ini <em>09:42 WIB</em></strong></div>
+            <div><small class="block text-[11px]">Status Akses</small><strong id="stat-access-mode" class="block text-[17px]">Terproteksi</strong></div>
           </div>
         </div>
 
         <!-- Tabel data ECU -->
-        <section class="catalog-card overflow-hidden rounded-lg border" aria-label="Daftar data pin ECU">
+        <section id="protected-catalog-area" class="catalog-card overflow-hidden rounded-lg border" aria-label="Daftar data pin ECU">
           <div class="card-top flex items-center justify-between px-5 py-4">
             <div><h2 class="m-0 text-[15px] font-bold">Katalog kendaraan</h2><p class="mt-1 text-[11px]">Pilih dokumen untuk melihat diagram pin ECU.</p></div>
-            <span id="record-count" class="record-count rounded px-2 py-1 font-mono text-[10px]">8 DATA</span>
+            <span id="record-count" class="record-count rounded px-2 py-1 font-mono text-[10px]">0 DATA</span>
           </div>
 
           <div class="toolbar flex gap-2 px-5 pb-4">
@@ -67,13 +285,13 @@
             </label>
             <label class="select-wrap relative flex h-[38px] w-[157px] items-center rounded-md pr-2">
               <select id="make-filter" aria-label="Filter manufactur" class="h-full w-full appearance-none bg-transparent px-2 text-[11px] outline-none">
-                <option value="">Semua manufactur</option><option>Toyota</option><option>Honda</option><option>Mitsubishi</option><option>Suzuki</option><option>Daihatsu</option><option>Nissan</option>
+                <option value="">Semua manufactur</option>
               </select>
               <svg class="pointer-events-none absolute right-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </label>
             <label class="select-wrap year-select relative flex h-[38px] w-[120px] items-center rounded-md pr-2">
               <select id="year-filter" aria-label="Filter tahun" class="h-full w-full appearance-none bg-transparent px-2 text-[11px] outline-none">
-                <option value="">Semua tahun</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option>
+                <option value="">Semua tahun</option>
               </select>
               <svg class="pointer-events-none absolute right-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </label>
@@ -88,40 +306,59 @@
           </div>
 
           <div class="table-footer flex min-h-14 items-center justify-between px-5 text-[10px]">
-            <span>Menampilkan <b id="showing">8</b> dari <b>1.248</b> dokumen</span>
-            <nav class="pagination flex items-center gap-1" aria-label="Navigasi halaman">
-              <button class="page-btn grid place-items-center rounded" disabled aria-label="Halaman sebelumnya">‹</button>
-              <button class="page-number current grid place-items-center rounded" aria-current="page">1</button>
-              <button class="page-number grid place-items-center rounded">2</button>
-              <button class="page-number grid place-items-center rounded">3</button>
-              <span aria-hidden="true">…</span>
-              <button class="page-number grid place-items-center rounded">24</button>
-              <button class="page-btn grid place-items-center rounded" aria-label="Halaman berikutnya">›</button>
-            </nav>
+            <span>Menampilkan <b id="showing">0</b> dari <b id="showing-total">0</b> dokumen</span>
+            <span class="font-mono text-[10px] text-[#788692]">DEX PROTECTED VIEWER</span>
           </div>
         </section>
 
         <div class="note mt-4 flex items-center gap-2 text-[10px]">
           <span class="note-mark grid place-items-center rounded-full" aria-hidden="true">i</span>
-          <span><b>Data untuk referensi teknisi.</b> Pastikan tahun produksi dan tipe ECU sesuai sebelum melakukan pemeriksaan kendaraan.</span>
+          <span><b>Data untuk referensi teknisi.</b> Dokumen dilindungi watermark pembeli; dilarang menyebarluaskan atau menggandakan tanpa izin DEX Engineering.</span>
         </div>
         <footer class="mt-11 border-t pt-4 text-[10px]">© 2026 DEX Engineering <span>•</span> Built for automotive professionals</footer>
       </section>
     </main>
 
-    <!-- Dialog pratinjau PDF -->
+    <!-- Dialog Pratinjau PDF Khusus (Tanpa Toolbar Download/Print) -->
     <div id="modal" class="modal-backdrop fixed inset-0 z-50 grid place-items-center p-5" hidden>
-      <section class="modal relative w-full max-w-[460px] rounded-xl p-7" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <section id="modal-box" class="modal modal-viewer relative w-full max-w-[920px] rounded-xl p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button id="close-modal" class="modal-close absolute right-4 top-4" aria-label="Tutup">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
         </button>
-        <div class="pdf-icon mb-4 grid h-11 w-11 place-items-center rounded-lg">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+
+        <div class="viewer-header">
+          <div>
+            <div class="eyebrow">DOKUMEN PIN ECU TERPROTEKSI</div>
+            <h2 id="modal-title" class="my-1 text-[20px] font-bold"></h2>
+            <p id="modal-detail" class="text-xs text-[#95a2ae]"></p>
+          </div>
+          <div id="pdf-controls" class="pdf-controls" hidden>
+            <button type="button" id="pdf-prev" class="mini-action-btn">‹ Prev</button>
+            <span id="pdf-page-info" class="pdf-page-info">Halaman 1 / 1</span>
+            <button type="button" id="pdf-next" class="mini-action-btn">Next ›</button>
+            <button type="button" id="pdf-zoom-out" class="mini-action-btn">−</button>
+            <span id="pdf-zoom-label" class="pdf-page-info">120%</span>
+            <button type="button" id="pdf-zoom-in" class="mini-action-btn">+</button>
+            <button type="button" id="pdf-fit" class="mini-action-btn">Fit Lebar</button>
+            <button type="button" id="pdf-fullscreen" class="mini-action-btn accent">Mode Jendela</button>
+          </div>
         </div>
-        <div class="eyebrow">DOKUMEN PIN ECU</div>
-        <h2 id="modal-title" class="my-2 text-[21px] font-bold"></h2>
-        <p id="modal-detail" class="text-xs"></p>
-        <div class="preview-placeholder mt-5 flex h-[205px] flex-col items-center justify-center gap-2 rounded-lg">
+
+        <!-- Viewer PDF Canvas + Overlay Transparan + Privacy Blur -->
+        <div id="pdf-stage" class="pdf-stage" hidden>
+          <div id="pdf-canvas-wrap" class="pdf-canvas-wrap">
+            <canvas id="pdf-canvas"></canvas>
+            <div id="pdf-shield" class="pdf-shield" aria-hidden="true"></div>
+          </div>
+          <div id="privacy-blur" class="privacy-blur" hidden>
+            <strong>Tampilan Disembunyikan</strong>
+            <span>Klik kembali ke jendela ini untuk melihat diagram pin ECU.</span>
+          </div>
+        </div>
+
+        <!-- Placeholder jika data sample belum ada file PDF -->
+        <div id="pdf-placeholder" class="preview-placeholder mt-5 flex h-[230px] flex-col items-center justify-center gap-2 rounded-lg relative overflow-hidden" hidden>
+          <div id="placeholder-watermark" class="placeholder-watermark" aria-hidden="true"></div>
           <div class="pdf-sheet relative h-[142px] w-[114px] rounded-sm px-2.5 py-4">
             <span class="sheet-label">DEX - TECHNICAL DATA</span>
             <div class="sheet-line long"></div><div class="sheet-line"></div>
@@ -129,10 +366,11 @@
             <div class="sheet-line long"></div><div class="sheet-line short"></div>
             <span class="sheet-stamp">PINOUT</span>
           </div>
-          <span>Pratinjau diagram pin ECU</span>
+          <span>Belum ada file PDF terunggah untuk kendaraan ini</span>
         </div>
-        <p class="modal-hint my-3 text-xs leading-relaxed">Sambungkan dokumen PDF kendaraan Anda untuk mengaktifkan pratinjau ini.</p>
-        <button id="modal-done" class="primary-button h-10 w-full rounded-md font-bold">Mengerti</button>
+
+        <p id="modal-hint" class="modal-hint my-3 text-xs leading-relaxed">Dokumen ditampilkan dengan watermark dinamis. Klik kanan, salin, cetak, dan unduh dinonaktifkan.</p>
+        <button id="modal-done" class="primary-button h-10 w-full rounded-md font-bold">Tutup Dokumen</button>
       </section>
     </div>
 
